@@ -393,7 +393,7 @@ class DocumentationTests(unittest.TestCase):
             "for command in inventory chain stats; do",
             "certdiff diff examples/clean.pem examples/clean.pem > /dev/null",
             "if certdiff diff examples/ecdsa.pem examples/clean.pem > /dev/null 2>&1; then",
-            "if certdiff inventory examples/missing.pem > /dev/null 2>&1; then",
+            "if certdiff inventory examples/does-not-exist.pem > /dev/null 2>&1; then",
             "if certdiff > /dev/null 2>&1; then",
             "test $? -eq 1",
             "test $? -eq 2",

@@ -79,8 +79,8 @@ jobs:
           else
             test $? -eq 1
           fi
-          if certdiff inventory examples/missing.pem > /dev/null 2>&1; then
-            echo "expected missing bundle to exit 2" >&2
+          if certdiff inventory examples/does-not-exist.pem > /dev/null 2>&1; then
+            echo "expected nonexistent bundle to exit 2" >&2
             exit 1
           else
             test $? -eq 2
