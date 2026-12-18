@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certdiff"
+version = "0.1.0"
+description = "Offline X.509 chain auditor for PEM bundles: expiry windows, weak signature algorithms, chain order and hostname mismatch."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "David Pluhařík" }]
+keywords = ["x509", "certificate", "tls", "pem", "chain", "security", "cli", "audit"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+  "Topic :: System :: Systems Administration",
+  "Topic :: Utilities",
+  "Typing :: Typed",
+]
+
+[project.scripts]
+certdiff = "certdiff.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/davidpluharik-wq/certdiff"
+Changelog = "https://github.com/davidpluharik-wq/certdiff/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["certdiff"]
+
+[tool.setuptools.package-data]
+certdiff = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["certdiff"]

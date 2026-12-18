@@ -1,0 +1,15 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include certdiff/py.typed
+include examples/clean.pem
+include examples/ecdsa.pem
+include examples/issues.pem
+include examples/missing.pem
+include examples/broken.pem
+include tests/data/pss.pem
+include tests/data/ec384.pem
+include tests/data/ec521.pem
+recursive-include tests *.py
+recursive-include scripts *.py
+recursive-include tools *.py

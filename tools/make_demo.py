@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Generate the deterministic certdiff example PEM bundles.
+
+Usage:
+    python tools/make_demo.py           # write examples/
+    python tools/make_demo.py --check   # verify examples/ without writing
+
+The bundles are synthetic certificates with fixed validity windows. They are
+embedded below so regenerating the examples needs no OpenSSL, network or
+private keys and always produces identical bytes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+from typing import Dict
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_OUT = ROOT / "examples"
+
+FILES: Dict[str, str] = {
+    "clean.pem": """-----BEGIN CERTIFICATE-----
+MIIDizCCAnOgAwIBAgICEAMwDQYJKoZIhvcNAQELBQAwRDEaMBgGA1UECgwRQ2Vy
+dGRpZmYgRXhhbXBsZXMxJjAkBgNVBAMMHUNlcnRkaWZmIFRlc3QgSW50ZXJtZWRp
+YXRlIENBMB4XDTI2MDEwMTAwMDAwMFoXDTI3MTIzMTIzNTk1OVowNzEaMBgGA1UE
+CgwRQ2VydGRpZmYgRXhhbXBsZXMxGTAXBgNVBAMMEHd3dy5leGFtcGxlLnRlc3Qw
+ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCv37l0Fm8nxwUUSfVXaqyA
+GUmXMJVJ/4ru42c/qXku/Yii3PnFX0aRvrY3jiMXdkYW2IF8dNWUOwAgkrR6G2Q4
+Eli3wKbPuRVyX0TVZoCTNBV4GQOfFgh0mdoQAZOSKZ4YVlytHyZPLF8ms5VX1yFP
+/EHUT17kM6SoEouT3TqWp2lOcQU0ACHVSsLs/KhNxVsHhtekigwsqRbRSpQkfhf8
+7QEdMCYku/ogfiAQdnYL7gQqj58UZAGlhziro1rf8/l1zfZW/ZI4fUWDb/JjW3w2
+1LHWf7981e3Z1MRWobixVbAtL28gGo2QOnaaColBZIY/c4QnCHM4Bw17ogFV9y0D
+AgMBAAGjgZMwgZAwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0l
+BAwwCgYIKwYBBQUHAwEwGwYDVR0RBBQwEoIQd3d3LmV4YW1wbGUudGVzdDAdBgNV
+HQ4EFgQU6jfvOBQzxvwSdxSLlM8YAhFA/00wHwYDVR0jBBgwFoAU7I1yoTRwu06y
+ccmpS7d6JJTBYqcwDQYJKoZIhvcNAQELBQADggEBAHZ6YJM6o3TdGCvXorM9H/Vy
+2Ldv9PynzRZ42+QOWeQTGHIuB8fn9CEOr23ZJcjfJSXznu+fCIHskxFTONMM423L
+Rwy8CEmCq5OHicoFXlBeU9qQnYCkAAZYdInvh9HpyqyQfnrL3FDlW9vsZxfrkJLR
+z05mKzvOZUs1HvaQBPgb5+JXmVP3chqXlAQgyYRq2S/akDyaLVP2gs7FD00xiF9D
+u0biGvGLrdfmK6C2cnhjQvD1ElTdE3AxIAV7AZ3nnX9rCbxrNsEFTqXUwS5KM9I5
+7/746U2xj6I7//bpJ4ETwm1rrjUEPIkUgpk5H7lytjpaIsrjOPB+XZ/bam4h748=
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIDYjCCAkqgAwIBAgICEAIwDQYJKoZIhvcNAQELBQAwPDEaMBgGA1UECgwRQ2Vy
+dGRpZmYgRXhhbXBsZXMxHjAcBgNVBAMMFUNlcnRkaWZmIFRlc3QgUm9vdCBDQTAe
+Fw0yNjAxMDEwMDAwMDBaFw0zMTAxMDEwMDAwMDBaMEQxGjAYBgNVBAoMEUNlcnRk
+aWZmIEV4YW1wbGVzMSYwJAYDVQQDDB1DZXJ0ZGlmZiBUZXN0IEludGVybWVkaWF0
+ZSBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL3288FcAvQZao8v
+bNmkN3/5ijYlxZQhuSYQtPl8m2RyglIVUWov18T/Y/RUk8HtrBq2fFYyzt/K5wXn
+aX1SIThNK74ARdWzPC8Yl0HSh5j4VBd3dF54gtX06uBxQ2BADumz9eB8mV3X37lL
+mZJKNpU61bPO5nXOYAxyNs5Dxbs6m3bplMZ3Zo3b8Ixkw/A4fW74NiOEoFL0ZkyL
+svDDJlcnkmWhSJAoQqQc/hSJsDXmIEpz949s4Q1CA/hWH/svPnq/d9o0Z2mQrmRn
+4zw5aida3e907c2/ptZZ7HWOsn5RWjiRo29uIxfYz45hFaYvFSEiLOCApXKbzrg0
+soBF4e0CAwEAAaNmMGQwEgYDVR0TAQH/BAgwBgEB/wIBADAOBgNVHQ8BAf8EBAMC
+AQYwHQYDVR0OBBYEFOyNcqE0cLtOsnHJqUu3eiSUwWKnMB8GA1UdIwQYMBaAFGKM
+z+4HtOlrKHZY2pSXUaScKzNSMA0GCSqGSIb3DQEBCwUAA4IBAQAwrRe7ZipMho//
+N3KI0ZOYOkeKep4mcGxB+SeQcY5l5zU15Pjdz9PLXa11U+4q0cp3WRrfe8/eFFzS
+q/lvGT5iTCsbQF5zJbBH+9agSy/S9wUPv/xKRYaOaj5xIVh4rFsmBn8pOBzC5Ogo
+4RT2i/v7n1v32b4P9i245qtPFa7fX4qMjDxa2wHyoNWLDgJ+prc4/q+Yt3DKPBAT
+PsZr93yN8Y32/CZM55V5uBZ3sbCe3g3KgB6L9yi3Zwx35JJfLiD5RmVnWAy9xrZ1
+Cyu2pu4RdLorOi/Ys+DRQzAYO9QGDLOpKz9ZQLXJk4oX5xPX6T8XEhlDGSrHPzMz
+RVuQX5k8
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIDWjCCAkKgAwIBAgICEAEwDQYJKoZIhvcNAQELBQAwPDEaMBgGA1UECgwRQ2Vy
+dGRpZmYgRXhhbXBsZXMxHjAcBgNVBAMMFUNlcnRkaWZmIFRlc3QgUm9vdCBDQTAe
+Fw0yNjAxMDEwMDAwMDBaFw0zNjAxMDEwMDAwMDBaMDwxGjAYBgNVBAoMEUNlcnRk
+aWZmIEV4YW1wbGVzMR4wHAYDVQQDDBVDZXJ0ZGlmZiBUZXN0IFJvb3QgQ0EwggEi
+MA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDj2CN1D57uYEBApU5evrwUsHNd
+tbjg2TyVyEJJOPCKoYCP8FvSfOP2g0uy44ihkHj+zUCvUNyenj9PgQSrPa35Jewr
+IqYQirKXVc6Kznsg+NVls//2t70iGaS14wTHFwleLwyzZZqjjarP5wE/DpoFQK1J
+5oW98AWEuOdstv7e+57UvO9bGD8VsYMowdTyezQcpNuYrMd/kwKra9/5PVJdC6n4
+n4nsdqt4MhQItUVSi6H6/WXxnn6XMb0Bt7pEPu5fJn6NKsaw73ZvgKNQfTv++f1/
+1FKX/ON19hPI6wiXZi6BM2ZbzIgwQp2eNnHb5dXDwqBA9qmdAt5IlK6vWyJtAgMB
+AAGjZjBkMBIGA1UdEwEB/wQIMAYBAf8CAQEwDgYDVR0PAQH/BAQDAgEGMB0GA1Ud
+DgQWBBRijM/uB7Tpayh2WNqUl1GknCszUjAfBgNVHSMEGDAWgBRijM/uB7Tpayh2
+WNqUl1GknCszUjANBgkqhkiG9w0BAQsFAAOCAQEAjx8joMiOTApx48DGzN9VY9L3
+0wKe/fa7iutKnv34f8VkyCyn3OFPxTsCAAjWsZTYCA2O/VqsYnrAxgK4DeJHRcnU
+HQ93P/J/By32Ea1LrMYL94rvDEdsHAx6+Fgf66s75qEwU9GRSrO02r5rCdd1JFqU
+6DjiX5jxKmLTb4+MSrJsPtaqh+SkM+XGdVEl32LkbCp3q+Uz1/DCxs+eZ1M1bwYb
+jmIwl7IF7r83wL3QuOZX7lhcjPbMxd7tWdjfRPZAD9YFd6sDzYXjBchXh93knxej
+QLYChTXl9LCqEyB5o3XubFcoiWVUutZYLWz0arcqklJ/n7l7EDHK2+tE4qTriw==
+-----END CERTIFICATE-----
+""",
+    "ecdsa.pem": """-----BEGIN CERTIFICATE-----
+MIICBzCCAa6gAwIBAgICQAIwCgYIKoZIzj0EAwIwOjEaMBgGA1UECgwRQ2VydGRp
+ZmYgRXhhbXBsZXMxHDAaBgNVBAMME0NlcnRkaWZmIEVDIFJvb3QgQ0EwHhcNMjYw
+MTAxMDAwMDAwWhcNMjcxMjMxMjM1OTU5WjA2MRowGAYDVQQKDBFDZXJ0ZGlmZiBF
+eGFtcGxlczEYMBYGA1UEAwwPZWMuZXhhbXBsZS50ZXN0MFkwEwYHKoZIzj0CAQYI
+KoZIzj0DAQcDQgAEvpRvz9qAzlEN0IvzBts69isiwJcjiVj1lmYQHlA9cMJ3Ckj6
+4+AZMfeUBLv6cAWrYcQlt6KzlCu3vpn+BhE7caOBpzCBpDAMBgNVHRMBAf8EAjAA
+MA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAvBgNVHREEKDAm
+gg9lYy5leGFtcGxlLnRlc3SCEyoud2lsZC5leGFtcGxlLnRlc3QwHQYDVR0OBBYE
+FPHTpui90olWwftpMP2fwtVu6aDvMB8GA1UdIwQYMBaAFKc6AOWfcMWwQtjeHxxJ
+dYcX6bZ2MAoGCCqGSM49BAMCA0cAMEQCIFRkayzpSNA/TGw7PtKHVJ+moJ6yp269
+Dv0dg67IbvPhAiBee6mbboNZ2XcY9VKFXJ171FoaMY1X3sLZ6LWk239vug==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIByzCCAXCgAwIBAgICQAEwCgYIKoZIzj0EAwIwOjEaMBgGA1UECgwRQ2VydGRp
+ZmYgRXhhbXBsZXMxHDAaBgNVBAMME0NlcnRkaWZmIEVDIFJvb3QgQ0EwHhcNMjYw
+MTAxMDAwMDAwWhcNMzYwMTAxMDAwMDAwWjA6MRowGAYDVQQKDBFDZXJ0ZGlmZiBF
+eGFtcGxlczEcMBoGA1UEAwwTQ2VydGRpZmYgRUMgUm9vdCBDQTBZMBMGByqGSM49
+AgEGCCqGSM49AwEHA0IABD/2fOypcozieuSAAj51H/XsFXEfJfRwPwqOlCJbfZhD
+ka4g7RgRxf0/QU2YsX9czRmNjfL2jF3GDqi0z2GV2MKjZjBkMBIGA1UdEwEB/wQI
+MAYBAf8CAQEwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBSnOgDln3DFsELY3h8c
+SXWHF+m2djAfBgNVHSMEGDAWgBSnOgDln3DFsELY3h8cSXWHF+m2djAKBggqhkjO
+PQQDAgNJADBGAiEAgqO2iq0HKM8fFw4beATygrgwekieq4rs52o6hOB2c74CIQDu
+jPs37QzvCMwvPxRMwkgIUTc/hRHPvrWxuHCTJBzmyw==
+-----END CERTIFICATE-----
+""",
+    "issues.pem": """-----BEGIN CERTIFICATE-----
+MIICUzCCAbygAwIBAgICIAEwDQYJKoZIhvcNAQELBQAwOzEaMBgGA1UECgwRQ2Vy
+dGRpZmYgRXhhbXBsZXMxHTAbBgNVBAMMFENlcnRkaWZmIExlZ2FjeSBSb290MB4X
+DTIwMDEwMTAwMDAwMFoXDTM1MDEwMTAwMDAwMFowOzEaMBgGA1UECgwRQ2VydGRp
+ZmYgRXhhbXBsZXMxHTAbBgNVBAMMFENlcnRkaWZmIExlZ2FjeSBSb290MIGfMA0G
+CSqGSIb3DQEBAQUAA4GNADCBiQKBgQC/HsyELPOX9kOlgzFeZ7Bv/GIfqR80nX06
+YIxHzCeVMpDkZgLeiR8VsOK00cgkCyMOZkHXtJHymqDqRkX9Qvi10kkTOe2ROg1Z
+3raO2gkZugxdtuE4UFrP+1SHHo7ByqwZe8/tYrvsd0auWveoOpHkIhhbUtSr6y6V
+V46dkq6ZhwIDAQABo2YwZDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQE
+AwIBBjAdBgNVHQ4EFgQUlJhjv54CEXDERmy3ILwoWd0YJoQwHwYDVR0jBBgwFoAU
+lJhjv54CEXDERmy3ILwoWd0YJoQwDQYJKoZIhvcNAQELBQADgYEAT3eew14+/oNF
+Rr3KqX7unSkaCGbjvXEiEW4QUA/m4Q3E/HogCDjWGeom7deeBVskrsDgu/Gohjcm
+tShDZCBBJogjqwrcmtkjBPYQ84CgWVCthy/1PDmL6BbK+LBUdQWMYGnOU4FPjI75
+D1MvusIpgg2LB63yaZWcCELDC/+ZZsw=
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIC3zCCAkigAwIBAgICIAIwDQYJKoZIhvcNAQEFBQAwOzEaMBgGA1UECgwRQ2Vy
+dGRpZmYgRXhhbXBsZXMxHTAbBgNVBAMMFENlcnRkaWZmIExlZ2FjeSBSb290MB4X
+DTIwMDEwMTAwMDAwMFoXDTMwMDEwMTAwMDAwMFowQzEaMBgGA1UECgwRQ2VydGRp
+ZmYgRXhhbXBsZXMxJTAjBgNVBAMMHENlcnRkaWZmIExlZ2FjeSBJbnRlcm1lZGlh
+dGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCy4FmLhXGFxQ//Wwcm
+j/yFPfLx4+YM7yZIgu6+p41fL85WRCv0KQvf+JH49AitUo4OhjeBb/YzpyOEwJQS
+GFOGzRstK6/2A9ya4vfmNoKHMwf6511Pf/e5hS4Fe9sqrsRhdO9k0K7HI5gXOvDY
+OM6RGcfOq4oLIBMM4XPYHrkjIoelizibgcs2Zsb/wbF+8Yg1+2JjOOVNjOnnAt2r
+52iswGlYLQ5gc7Ur2v6u5DwcIAIMJysUDCLMfpsbFz/9VOiUBP7DqWAtmia0liiz
+P1MaLPz0gAQkus3MneXFV81MfiWBY/3KcApACsISafuBz6tuPH6jiEATtkiP7Sjl
+OXzXAgMBAAGjZjBkMBIGA1UdEwEB/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEG
+MB0GA1UdDgQWBBSNz/hDxlKIqoJY142Z4Gnxjq9rGzAfBgNVHSMEGDAWgBSUmGO/
+ngIRcMRGbLcgvChZ3RgmhDANBgkqhkiG9w0BAQUFAAOBgQAYm+zBhIXr8u8tdgaf
+Tsq84G13c85dbwqmQw6VtiggcTpITN8ZRCl9SLvN/4qxGcqU6pYWi2IeNScuiDpB
+L1jdKMIfxVkuSWB0oQGezA0+Zmp4cqFwvzAQ32h0qhJYYd9YTBPEOt4HiZ37Zyuo
+Lt2GK2aLmBRhQqYx5N7/kQPkfA==
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIDkjCCAnqgAwIBAgICIAMwDQYJKoZIhvcNAQELBQAwQzEaMBgGA1UECgwRQ2Vy
+dGRpZmYgRXhhbXBsZXMxJTAjBgNVBAMMHENlcnRkaWZmIExlZ2FjeSBJbnRlcm1l
+ZGlhdGUwHhcNMjUwMTAxMDAwMDAwWhcNMjYxMjAxMDAwMDAwWjA7MRowGAYDVQQK
+DBFDZXJ0ZGlmZiBFeGFtcGxlczEdMBsGA1UEAwwUZXhwaXJlZC5leGFtcGxlLnRl
+c3QwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDnVyW/YHmTNoEeciTc
+vaMN1O9/F3vIchcVhJyLSAfEqiheLA3APG/RDEp0gi233oYcqVvWc3qWPjpRYPNj
++5D8r9/w1EqNK6WTB/NxV/+My3xFqRvQiZuY0A2SAfuNJJaJmCSkve+ZQJsJhdZy
+drxkivK0kkxEbOYXWKiDTd+1cu+P78tlgavyjyDFYz9HtNE0QeZhbLFK/xnpDT9j
+AC4mbLW1zABOD20AkjyNp+BQ5rDHn3DN+iMFc7WqX74qumyD1vi776JP8Q4xWmm+
+d2CirCmO4zsmIItpYdJkybXh2LolCpW0s008ApnQMI1KEbvadY2qI/HJJRF92ku5
+ZflVAgMBAAGjgZcwgZQwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwEwYD
+VR0lBAwwCgYIKwYBBQUHAwEwHwYDVR0RBBgwFoIUZXhwaXJlZC5leGFtcGxlLnRl
+c3QwHQYDVR0OBBYEFINgucbjUgwSDVknuHV4lasNW47vMB8GA1UdIwQYMBaAFI3P
++EPGUoiqgljXjZngafGOr2sbMA0GCSqGSIb3DQEBCwUAA4IBAQBaSuNECjEVgrRG
+7WOIRkMQTzfM6NqlxxdJMiK0NMbMTwBFoBiC1jJqorAq5tRL38sX+FFi1MtaMnrL
+UGY5oENdRmXIlwmOBBm9eKMRw9uKd0W06CW93UuES90dUQdkHtQfUNOmRY0Q00Vs
+t+4dVmVywSf0H0PAWgA+i4NWMnsI5/d5aob3xlU6DOeYmXLpoGkWGRGndo6+0gXQ
+Z/pr0xQDG0KSUJz18nJimv6FtuXj3heON3D8hrnxD1RN4nTAgV7AptAEhtJ7LAAY
++FUAuxhpT/a9mDcUGknvD8w6zP0ZCUOxf9iagD8qD8mZMYIK0+0w0u7KwMrz2dgR
+bZTI6lKa
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+MIIDjDCCAnSgAwIBAgICIAQwDQYJKoZIhvcNAQELBQAwQzEaMBgGA1UECgwRQ2Vy
+dGRpZmYgRXhhbXBsZXMxJTAjBgNVBAMMHENlcnRkaWZmIExlZ2FjeSBJbnRlcm1l
+ZGlhdGUwHhcNMjYwMTAxMDAwMDAwWhcNMjcwMTAxMDAwMDAwWjA4MRowGAYDVQQK
+DBFDZXJ0ZGlmZiBFeGFtcGxlczEaMBgGA1UEAwwRc29vbi5leGFtcGxlLnRlc3Qw
+ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDCHu0vkZrJiU+ng182RBr7
+7byq22gyqDeBvxboyc/jIhAYTDgRcGikdY/7ob/zJLJ493xfbVAC7oz36AbDTaIG
+2lBTr0qEZV88vFGyR4/S0/3VBzyvHmuRE5npNgD6QAePLbzZ2eLS00Xlq+J2IsCb
+t2LpxmVm6UhJ4TLJul3oMSY8uG2yiQx1ZQhoA5Xx6gKs3cMaqI2kJHFJfHW0zWpQ
+d9ywH5ugpkafKhweHzv99A31QqpNx3wZnSH1MNg4PxhFy9QoPnuHJrmbRIqldDWF
+h+1cy0GBDzyklLBJSEDv0cFMsgs9mqr1idLepR3rUN5M5Rzwmj6uisMVvkMKQw1z
+AgMBAAGjgZQwgZEwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0l
+BAwwCgYIKwYBBQUHAwEwHAYDVR0RBBUwE4IRc29vbi5leGFtcGxlLnRlc3QwHQYD
+VR0OBBYEFDY9/6PhR26wqtBpR38wWx2cshykMB8GA1UdIwQYMBaAFI3P+EPGUoiq
+gljXjZngafGOr2sbMA0GCSqGSIb3DQEBCwUAA4IBAQCHA2v+Ec41kNWrVpVc72H7
+LFfIiyNULtb7CZV+b3a1lkO3v8l2jX+orzHIqaUpBrealdsHD8i+Zta+sWG5tgBC
+xagQ6/5A75nMPgGQIlmqOTfriGvSa9kg+6jN0zR++d4cUkhsZDxw764Whkz26H+v
+ZK8JBuQCYJYh75q8xogo22RLVGN+gBmJKTRqNs+hwRHMZFY5RQ0xBWgxSOxAa2kA
+xAmsH6WCjYTuQeFTn+nV/duI1hJE6Zif1deYZo02UIbSnQjADxyiC0YPwBJaogjh
+ToY053+hi5iwVU9CoDZlD7iOJAXNSHeh2VwXDxMQFOK9v1zZOcJAmdci4LiHR1Xn
+-----END CERTIFICATE-----
+""",
+    "missing.pem": """-----BEGIN CERTIFICATE-----
+MIIDBjCCAm+gAwIBAgICMAEwDQYJKoZIhvcNAQELBQAwOzEaMBgGA1UECgwRQ2Vy
+dGRpZmYgRXhhbXBsZXMxHTAbBgNVBAMMFENlcnRkaWZmIExlZ2FjeSBSb290MB4X
+DTI3MDEwMTAwMDAwMFoXDTI4MDEwMTAwMDAwMFowOjEaMBgGA1UECgwRQ2VydGRp
+ZmYgRXhhbXBsZXMxHDAaBgNVBAMME25vdHlldC5leGFtcGxlLnRlc3QwggEiMA0G
+CSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCnLfZ+7eQ+FoelTI5vOzEYhkf9lqn1
+xRDWs9pwriRds8QFU7bwnyUadg6WvaKD7ORVc9xrmTEsXx7/LkoXPSldMDmPHvKL
+UFP8i1+p8NmquQun7Inmr+++MMNYy7u5AJi5QkiM5oTG19rOG8g1MP0mIHzGU17R
+CpnQy6Mv+chqq51hVVCeaWPHB2eiwBbtkB+XHPqsaEQ95yjxd7rgOtcxpXhgjPta
+X+kyvrTn6e+tv8Z3xtc3AuNXY3gObAi4X5hHyCuaMDgbHjDM+5Jsnzq9DPv9ruNJ
+KYWmucijOrCATYt5uC1uCMdISSjJppbfJ9R9+SGVntdqms8bOlhL/z+hAgMBAAGj
+gZUwgZIwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYI
+KwYBBQUHAwEwHQYDVR0RBBYwFIISb3RoZXIuZXhhbXBsZS50ZXN0MB0GA1UdDgQW
+BBT+vuYH4mEirnuTqS5WkjBUrDd+uTAfBgNVHSMEGDAWgBSUmGO/ngIRcMRGbLcg
+vChZ3RgmhDANBgkqhkiG9w0BAQsFAAOBgQCnySArnehyvfPN3S/CLPLNyFYBTvNW
+OkKg/EXNU+qd2OSfEx1KGcgOfqRUS4P4FEyF6ZYwJwChxjdiXKVJPiC2iFTz8FNu
+6Qf5wNkU0q0ZEoNlnHpwZHeaoyz1Bo64D8vuhV0FqlVa+ME/sENBB4ne+tZTjjjr
+5AjNhiS+l8XNzw==
+-----END CERTIFICATE-----
+""",
+    "broken.pem": (
+        "# Not a certificate: a malformed PEM block used for the parse-error example.\n"
+        "-----BEGIN CERTIFICATE-----\n"
+        "not-base64!!!\n"
+        "-----END CERTIFICATE-----\n"
+    ),
+}
+
+
+def files() -> Dict[str, str]:
+    return dict(FILES)
+
+
+def main(argv: object = None) -> int:
+    parser = argparse.ArgumentParser(description="Generate the certdiff example PEM bundles.")
+    parser.add_argument(
+        "--out", default=str(DEFAULT_OUT), help="output directory (default: examples/)"
+    )
+    parser.add_argument("--check", action="store_true", help="verify without writing")
+    args = parser.parse_args(argv)
+    out = Path(args.out)
+    expected = files()
+    if args.check:
+        stale = []
+        for name in sorted(expected):
+            path = out / name
+            if not path.is_file() or path.read_text(encoding="utf-8") != expected[name]:
+                stale.append(name)
+        for path in sorted(out.rglob("*")) if out.is_dir() else []:
+            if path.is_file():
+                rel = path.relative_to(out).as_posix()
+                if rel not in expected:
+                    stale.append(rel)
+        if stale:
+            sys.stdout.write("examples/ is out of date: {}\n".format(", ".join(sorted(stale))))
+            return 1
+        sys.stdout.write("examples/ is up to date ({} files)\n".format(len(expected)))
+        return 0
+    for name, content in expected.items():
+        target = out / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+    sys.stdout.write("wrote {} files to {}\n".format(len(expected), out))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
