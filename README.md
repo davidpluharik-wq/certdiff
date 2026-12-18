@@ -1,5 +1,7 @@
 # certdiff
 
+[![CI](https://github.com/davidpluharik-wq/certdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpluharik-wq/certdiff/actions/workflows/ci.yml)
+
 Offline X.509 chain auditor for PEM bundles. `certdiff` reads a PEM file,
 verifies certificate signatures locally, checks expiry windows, weak
 signature algorithms, chain order and hostname coverage, and compares two
